@@ -19,9 +19,47 @@ def write(movies):
         json.dump(full, f)
 
 # root message
-@app.route("/", methods=['GET'])
-def home():
-    return make_response("<h1 style='color:blue'>Welcome to the Movie service!</h1>",200)
+@app.route("/movies", methods=['GET'])
+def listMovies():
+    return make_response(jsonify(movies))
+
+@app.route("/movies/<movieId>", methods=['GET'])
+def getMovie(movieId):
+    for movie in movies:
+        if str(movie["id"]) == str(movieId):
+            return make_response(jsonify(movie),200)
+    return make_response(jsonify({"error":"Movie ID not found"}), 500)
+
+@app.route("/movies/<movieId>", methods=['POST'])
+def addMovie(movieId):
+    req = request.get_json()
+    for movie in movies:
+        if str(movie["id"]) == str(movieId):
+            print(movie["id"])
+            print(movieId)
+            return make_response(jsonify({"error": "movie ID already exists"}), 500)
+    movies.append(req)
+    write(movies)
+    return make_response(jsonify({"message":"movie added"}),200)
+
+
+@app.route("/movies/<movieId>/<rate>", methods=['PUT'])
+def updateMovieRate(movieId, rate):
+    for movie in movies:
+        if str(movie["id"]) == str(movieId):
+            movie["rating"] = int(rate)
+            write(movies)
+            return make_response(jsonify(movie),200)
+    return make_response(jsonify({"error":"movie ID not found"}),500)
+
+@app.route("/movies/<movieId>", methods=['DELETE'])
+def deleteMovie(movieId):
+    for movie in movies:
+        if str(movie["id"]) == str(movieId):
+            movies.remove(movie)
+            write(movies)
+            return make_response(jsonify(movie),200)
+    return make_response(jsonify({"error":"movie ID not found"}), 500)
 
 if __name__ == "__main__":
     #p = sys.argv[1]
