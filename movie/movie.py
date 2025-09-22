@@ -35,13 +35,10 @@ def addMovie(movieId):
     req = request.get_json()
     for movie in movies:
         if str(movie["id"]) == str(movieId):
-            print(movie["id"])
-            print(movieId)
             return make_response(jsonify({"error": "movie ID already exists"}), 500)
     movies.append(req)
     write(movies)
     return make_response(jsonify({"message":"movie added"}),200)
-
 
 @app.route("/movies/<movieId>/<rate>", methods=['PUT'])
 def updateMovieRate(movieId, rate):
