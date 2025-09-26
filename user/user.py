@@ -41,6 +41,16 @@ def createUser(userId):
     write(users)
     return make_response(jsonify({"message":"User added"}),200)
 
+@app.route("/users/<userId>/admin", methods=['GET'])
+def isUserAdmin(userId):
+    for user in users:
+        if str(user["id"]) == str(userId):
+            if user["is_admin"]:
+                return make_response(jsonify(user),200)
+            else:
+                return make_response(jsonify({"error": "Access forbidden"}), 500)
+    return make_response(jsonify({"error":"User ID not found"}), 500)
+
 @app.route("/users/<userId>/last-active", methods=['PUT'])
 def updateLastActive(userId):
     for user in users:

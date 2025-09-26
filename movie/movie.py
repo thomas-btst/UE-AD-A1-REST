@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify, make_response
 import json
 import sys
 from werkzeug.exceptions import NotFound
+import requests
 
 app = Flask(__name__)
 
@@ -30,9 +31,14 @@ def getMovie(movieId):
             return make_response(jsonify(movie),200)
     return make_response(jsonify({"error":"Movie ID not found"}), 500)
 
-@app.route("/movies/<movieId>", methods=['POST'])
-def addMovie(movieId):
+@app.route("/movies/<movieId>/users/<userId>", methods=['POST'])
+def addMovie(movieId, userId):
     req = request.get_json()
+
+    response = requests.get("http://localhost:3203/users/{}/admin".format(userId))
+    if response.status_code != 200:
+        return make_response(jsonify({"error": "Access forbidden"}), 500)
+
     for movie in movies:
         if str(movie["id"]) == str(movieId):
             return make_response(jsonify({"error": "movie ID already exists"}), 500)
@@ -40,8 +46,13 @@ def addMovie(movieId):
     write(movies)
     return make_response(jsonify({"message":"movie added"}),200)
 
-@app.route("/movies/<movieId>/<rate>", methods=['PUT'])
-def updateMovieRate(movieId, rate):
+@app.route("/movies/<movieId>/<rate>/users/<userId>", methods=['PUT'])
+def updateMovieRate(movieId, rate, userId):
+
+    response = requests.get("http://localhost:3203/users/{}/admin".format(userId))
+    if response.status_code != 200:
+        return make_response(jsonify({"error": "Access forbidden"}), 500)
+
     for movie in movies:
         if str(movie["id"]) == str(movieId):
             movie["rating"] = int(rate)
@@ -49,8 +60,13 @@ def updateMovieRate(movieId, rate):
             return make_response(jsonify(movie),200)
     return make_response(jsonify({"error":"movie ID not found"}),500)
 
-@app.route("/movies/<movieId>", methods=['DELETE'])
-def deleteMovie(movieId):
+@app.route("/movies/<movieId>/users/<userId>", methods=['DELETE'])
+def deleteMovie(movieId, userId):
+
+    response = requests.get("http://localhost:3203/users/{}/admin".format(userId))
+    if response.status_code != 200:
+        return make_response(jsonify({"error": "Access forbidden"}), 500)
+
     for movie in movies:
         if str(movie["id"]) == str(movieId):
             movies.remove(movie)

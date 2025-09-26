@@ -28,9 +28,14 @@ def getSchedule(date):
             return make_response(jsonify(entry),200)
     return make_response(jsonify({"error": "date not found"}),500)
 
-@app.route("/schedules/<date>", methods=['POST'])
-def addSchedule(date):
+@app.route("/schedules/<date>/users/<userId>", methods=['POST'])
+def addSchedule(date, userId):
     req = request.get_json()
+
+    response = requests.get("http://localhost:3203/users/{}/admin".format(userId))
+    if response.status_code != 200:
+        return make_response(jsonify({"error": "Access forbidden"}), 500)
+
     for movieId in req["movies"]:
         response = requests.get("http://localhost:3200/movies/{}".format(movieId))
         if response.status_code != 200:
@@ -42,8 +47,13 @@ def addSchedule(date):
     write(schedule)
     return make_response(jsonify({"message":"Schedule added"}), 200)
 
-@app.route("/schedules/<date>", methods=['DELETE'])
-def deleteSchedule(date):
+@app.route("/schedules/<date>/users/<userId>", methods=['DELETE'])
+def deleteSchedule(date, userId):
+
+    response = requests.get("http://localhost:3203/users/{}/admin".format(userId))
+    if response.status_code != 200:
+        return make_response(jsonify({"error": "Access forbidden"}), 500)
+
     for entry in schedule:
         if str(entry["date"]) == str(date):
             schedule.remove(entry)
