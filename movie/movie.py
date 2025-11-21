@@ -35,7 +35,7 @@ def getMovie(movieId):
 def addMovie(movieId, userId):
     req = request.get_json()
 
-    response = requests.get("http://localhost:3203/users/{}/admin".format(userId))
+    response = requests.get("http://user:3203/users/{}/admin".format(userId))
     if response.status_code != 200:
         return make_response(jsonify({"error": "Access forbidden"}), 500)
 
@@ -49,7 +49,7 @@ def addMovie(movieId, userId):
 @app.route("/movies/<movieId>/<rate>/users/<userId>", methods=['PUT'])
 def updateMovieRate(movieId, rate, userId):
 
-    response = requests.get("http://localhost:3203/users/{}/admin".format(userId))
+    response = requests.get("http://user:3203/users/{}/admin".format(userId))
     if response.status_code != 200:
         return make_response(jsonify({"error": "Access forbidden"}), 500)
 
@@ -63,7 +63,7 @@ def updateMovieRate(movieId, rate, userId):
 @app.route("/movies/<movieId>/users/<userId>", methods=['DELETE'])
 def deleteMovie(movieId, userId):
 
-    response = requests.get("http://localhost:3203/users/{}/admin".format(userId))
+    response = requests.get("http://user:3203/users/{}/admin".format(userId))
     if response.status_code != 200:
         return make_response(jsonify({"error": "Access forbidden"}), 500)
 

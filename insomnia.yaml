@@ -1,0 +1,547 @@
+type: collection.insomnia.rest/5.0
+name: REST
+meta:
+  id: wrk_97986ccb16a846a0a803643d456baae6
+  created: 1763652800918
+  modified: 1763652800918
+  description: ""
+collection:
+  - name: Booking
+    meta:
+      id: fld_67db5211626a491d8cd9dbe9387d3795
+      created: 1763720982612
+      modified: 1763720982612
+      sortKey: -1763720982612
+      description: ""
+    children:
+      - url: http://localhost:3202/bookings
+        name: List bookings
+        meta:
+          id: req_bd9ad42f831446368a9afebdf23bc183
+          created: 1763726051260
+          modified: 1763726394684
+          isPrivate: false
+          description: ""
+          sortKey: -1763726051260
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3202/bookings/users/chris_rivers
+        name: Get booking
+        meta:
+          id: req_dfa1856b29544a639f12eb961a586295
+          created: 1763726071864
+          modified: 1763726382783
+          isPrivate: false
+          description: ""
+          sortKey: -1763726071864
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3202/bookings/dates/20151201/users/chris_rivers
+        name: Get booking by date
+        meta:
+          id: req_d9c3df0b2c6b4e7aa060885681022702
+          created: 1763726191595
+          modified: 1763726329197
+          isPrivate: false
+          description: ""
+          sortKey: -1763726191595
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3202/bookings
+        name: Create booking
+        meta:
+          id: req_20022edd0c7b4bae84854c7fff49efb2
+          created: 1763726273020
+          modified: 1763726619105
+          isPrivate: false
+          description: ""
+          sortKey: -1763726273020
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"date": "20151223",
+            	"movieId": "267eedb8-0f5d-42d5-8f43-72426b9fb3e6",
+            	"userId": "chris_rivers"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3202/bookings
+        name: New Request
+        meta:
+          id: req_d86644bb824c4c1da108dd77c41a039e
+          created: 1763726582207
+          modified: 1763726622961
+          isPrivate: false
+          description: ""
+          sortKey: -1763726582207
+        method: DELETE
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"date": "20151223",
+            	"movieId": "267eedb8-0f5d-42d5-8f43-72426b9fb3e6",
+            	"userId": "chris_rivers"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: User
+    meta:
+      id: fld_a10595408f3948558266630662b301a6
+      created: 1763720988296
+      modified: 1763726580189
+      sortKey: -1763720988296
+      description: ""
+    children:
+      - url: http://localhost:3203/users
+        name: List users
+        meta:
+          id: req_f65ce6aef2814cbfb93d31afcac6f3b7
+          created: 1763721030784
+          modified: 1763724074662
+          isPrivate: false
+          description: ""
+          sortKey: -1763721030784
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3203/users/chris_rivers
+        name: Get user
+        meta:
+          id: req_cdf028632c2d45a2b2ea656acf08de3d
+          created: 1763721098520
+          modified: 1763724072070
+          isPrivate: false
+          description: ""
+          sortKey: -1763721098520
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3203/users/test1
+        name: Create user
+        meta:
+          id: req_653b5926b12d4c71902bbecef65cfcfd
+          created: 1763721134904
+          modified: 1763725313320
+          isPrivate: false
+          description: ""
+          sortKey: -1763721134904
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"id": "test1",
+            	"name": "User Test",
+            	"is_admin": true
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3203/users/chris_rivers/admin
+        name: Get user is admin
+        meta:
+          id: req_68d9bf4efa024404958262e27dc4d0c1
+          created: 1763723848019
+          modified: 1763725291243
+          isPrivate: false
+          description: ""
+          sortKey: -1763723848019
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3203/users/chris_rivers/last-active
+        name: Update last active
+        meta:
+          id: req_178951b2535643e893da9cafd19719f4
+          created: 1763724114479
+          modified: 1763724141159
+          isPrivate: false
+          description: ""
+          sortKey: -1763724114479
+        method: PUT
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3203/users/chris_rivers/name/new
+        name: Update name
+        meta:
+          id: req_4081efbc70744623997a4489c6016564
+          created: 1763724151877
+          modified: 1763724185043
+          isPrivate: false
+          description: ""
+          sortKey: -1763724151877
+        method: PUT
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3203/users/test1
+        name: Delete user
+        meta:
+          id: req_cfd019c73961470982ef6f3af4a670c2
+          created: 1763724197960
+          modified: 1763725320417
+          isPrivate: false
+          description: ""
+          sortKey: -1763724197960
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Schedule
+    meta:
+      id: fld_798213c9ec5642199e2f28c3c0c46a8d
+      created: 1763720994763
+      modified: 1763720994763
+      sortKey: -1763720994763
+      description: ""
+    children:
+      - url: http://localhost:3201/schedules
+        name: List schedules
+        meta:
+          id: req_52311e5955074da2a98b88bf3f4f175e
+          created: 1763725536212
+          modified: 1763725866818
+          isPrivate: false
+          description: ""
+          sortKey: -1763725536212
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3201/schedules/20151201
+        name: Get schedule
+        meta:
+          id: req_336b2253d7a844768de4adf00cc35623
+          created: 1763725849916
+          modified: 1763726505821
+          isPrivate: false
+          description: ""
+          sortKey: -1763725849916
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3201/schedules/20151223/users/chris_rivers
+        name: Create schedule
+        meta:
+          id: req_0d67204f7a1f44fb9faabc5c7afc4795
+          created: 1763725912900
+          modified: 1763726546318
+          isPrivate: false
+          description: ""
+          sortKey: -1763725912900
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"date": "20151223",
+            	"movies": [
+            		"267eedb8-0f5d-42d5-8f43-72426b9fb3e6",
+            		"7daf7208-be4d-4944-a3ae-c1c2f516f3e6"
+            	]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3201/schedules/20151223/users/chris_rivers
+        name: Delete schedule
+        meta:
+          id: req_a45b14d2e83e484996c37ceb59a6ed2e
+          created: 1763725992189
+          modified: 1763726018996
+          isPrivate: false
+          description: ""
+          sortKey: -1763725992189
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Movie
+    meta:
+      id: fld_8683ac615dec465fb3725fcfb9fc60f4
+      created: 1763721007611
+      modified: 1763721007611
+      sortKey: -1763721007611
+      description: ""
+    children:
+      - url: http://localhost:3200/movies
+        name: List movies
+        meta:
+          id: req_20ba43e40e7e454f814fa8b1f75ec216
+          created: 1763724690268
+          modified: 1763725083750
+          isPrivate: false
+          description: ""
+          sortKey: -1763724690268
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3200/movies/a8034f44-aee4-44cf-b32c-74cf452aaaae
+        name: Get movie
+        meta:
+          id: req_16cadb339a694dd5ac92cd8d925e6b68
+          created: 1763724736712
+          modified: 1763725328487
+          isPrivate: false
+          description: ""
+          sortKey: -1763724736712
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3200/movies/a8034f44-aee4-44cf-f82c-74cf452aafae/users/chris_rivers
+        name: Create movie
+        meta:
+          id: req_34abf6bb3271463b9e20c1c1b7d0f1d6
+          created: 1763725016583
+          modified: 1763725369064
+          isPrivate: false
+          description: ""
+          sortKey: -1763725016583
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            		"director": "Director Scott",
+            		"id": "a8034f44-aee4-44cf-f82c-74cf452aafae",
+            		"rating": 8.2,
+            		"title": "The Test"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3200/movies/a8034f44-aee4-44cf-f82c-74cf452aafae/4/users/chris_rivers
+        name: Update rate
+        meta:
+          id: req_95d90b970ad347a39509cf88b5500d36
+          created: 1763725382214
+          modified: 1763725465530
+          isPrivate: false
+          description: ""
+          sortKey: -1763725382214
+        method: PUT
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:3200/movies/a8034f44-aee4-44cf-f82c-74cf452aafae/users/chris_rivers
+        name: Delete movie
+        meta:
+          id: req_a0ea0bde0abb48e5bc59375143111cca
+          created: 1763725478213
+          modified: 1763725515848
+          isPrivate: false
+          description: ""
+          sortKey: -1763725478213
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.1
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_af8a246aaf10a4181cf80e51d43dce1cd942766d
+    created: 1763652800968
+    modified: 1763652800968
+environments:
+  name: Base Environment
+  meta:
+    id: env_af8a246aaf10a4181cf80e51d43dce1cd942766d
+    created: 1763652800929
+    modified: 1763652800929
+    isPrivate: false

@@ -5,7 +5,7 @@ from werkzeug.exceptions import NotFound
 
 app = Flask(__name__)
 
-PORT = 3201
+PORT = 3202
 HOST = '0.0.0.0'
 
 with open('{}/databases/bookings.json'.format("."), "r") as jsf:
@@ -39,10 +39,10 @@ def getBookingByUser(userId):
 @app.route("/bookings", methods=['POST'])
 def addBooking():
     req=request.get_json()
-    response = requests.get("http://localhost:3203/users/{}".format(req["userId"]))
+    response = requests.get("http://user:3203/users/{}".format(req["userId"]))
     if response.status_code != 200:
         return make_response(jsonify({"error": "User not found"}), 500)
-    response = requests.get("http://localhost:3202/schedules/{}".format(req["date"]))
+    response = requests.get("http://schedule:3201/schedules/{}".format(req["date"]))
     if response.status_code != 200 or str(req["movieId"]) not in response.json().get("movies"):
         return make_response(jsonify({"error": "Schedule not found"}), 500)
     for booking in bookings:

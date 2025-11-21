@@ -5,7 +5,7 @@ from werkzeug.exceptions import NotFound
 
 app = Flask(__name__)
 
-PORT = 3202
+PORT = 3201
 HOST = '0.0.0.0'
 
 with open('{}/databases/times.json'.format("."), "r") as jsf:
@@ -32,12 +32,12 @@ def getSchedule(date):
 def addSchedule(date, userId):
     req = request.get_json()
 
-    response = requests.get("http://localhost:3203/users/{}/admin".format(userId))
+    response = requests.get("http://user:3203/users/{}/admin".format(userId))
     if response.status_code != 200:
         return make_response(jsonify({"error": "Access forbidden"}), 500)
 
     for movieId in req["movies"]:
-        response = requests.get("http://localhost:3200/movies/{}".format(movieId))
+        response = requests.get("http://movie:3200/movies/{}".format(movieId))
         if response.status_code != 200:
             return make_response(jsonify({"error": "Movie not found"}), 500)
     for entry in schedule:
@@ -49,8 +49,7 @@ def addSchedule(date, userId):
 
 @app.route("/schedules/<date>/users/<userId>", methods=['DELETE'])
 def deleteSchedule(date, userId):
-
-    response = requests.get("http://localhost:3203/users/{}/admin".format(userId))
+    response = requests.get("http://user:3203/users/{}/admin".format(userId))
     if response.status_code != 200:
         return make_response(jsonify({"error": "Access forbidden"}), 500)
 
